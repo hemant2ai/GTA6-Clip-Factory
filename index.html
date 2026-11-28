@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA 6 Clip Factory — FFmpeg 9:16 Studio & Cross-Platform Master Sheet</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --surface: #101726;
+    --surface-2: #172036;
+    --border: #273552;
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --neon-pink: #ff2e93;
+    --neon-cyan: #00e5ff;
+    --neon-gold: #fbbf24;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #1d1035 0%, var(--bg) 52%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 18px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 22px;
+  }
+  .badge-top {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,46,147,.2), rgba(0,229,255,.2));
+    border: 1px solid var(--neon-pink); color: #ffd1e8; margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800;
+    background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--muted); font-size: 0.92rem; max-width: 720px; margin-top: 4px; }
+  .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 9px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: .15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--neon-cyan); transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--neon-pink), #7c3aed); border-color: transparent; color: #fff;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: #fff; }
+  .kpi-val.cyan { color: var(--neon-cyan); }
+  .kpi-val.pink { color: var(--neon-pink); }
+  .kpi-val.gold { color: var(--neon-gold); }
+  .kpi-val.warn { color: var(--warn); }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab-btn {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(90deg, rgba(255,46,147,.18), rgba(0,229,255,.15));
+    color: #fff; border-color: var(--neon-cyan);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    background: var(--surface); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  input, select, textarea {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--neon-cyan); }
+  .grow { flex: 1 1 220px; }
+
+  .table-wrap {
+    overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 980px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(39,53,82,.65); vertical-align: middle; }
+  th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .5px; background: rgba(23,32,54,.6); }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  .pill {
+    display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+  }
+  .pill-win { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid rgba(34,197,94,.4); }
+  .pill-post { background: rgba(0,229,255,.14); color: #a5f3fc; border: 1px solid rgba(0,229,255,.35); }
+  .pill-pend { background: rgba(148,163,184,.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,.25); }
+  .pill-risk { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.45); }
+  .pill-safe { background: rgba(34,197,94,.14); color: #86efac; }
+  .pill-fmt { background: rgba(124,58,237,.22); color: #ddd6fe; border: 1px solid rgba(167,139,250,.35); }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .small-sub { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .studio-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  }
+  .card h2 { font-size: 1.08rem; margin-bottom: 12px; color: #fff; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .codebox {
+    background: #05070d; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.79rem; color: #67e8f9; white-space: pre-wrap; word-break: break-all; margin-top: 8px;
+  }
+
+  /* 9:16 Interactive Safe-Zone Phone Simulator */
+  .phone-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone-frame {
+    position: relative; width: 270px; height: 480px; border-radius: 26px; overflow: hidden;
+    border: 3px solid #334155; background: #0b1120; box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  }
+  .zone-cam {
+    position: absolute; top: 0; left: 0; right: 0; height: 35%;
+    background: linear-gradient(135deg, #312e81, #be185d);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    font-size: 0.78rem; font-weight: 700; border-bottom: 2px dashed rgba(255,255,255,.35);
+  }
+  .zone-game {
+    position: absolute; top: 35%; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, #0f172a, #1e293b 60%, #090d16);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 12px; text-align: center;
+  }
+  .zone-game.full-h { top: 0; height: 100%; }
+  .zone-game.blur-bg {
+    background: repeating-linear-gradient(45deg, #161028, #161028 12px, #0f172a 12px, #0f172a 24px);
+  }
+  .game-169-box {
+    width: 100%; height: 152px; border-radius: 6px; border: 2px solid var(--neon-cyan);
+    background: linear-gradient(135deg, #1e1b4b, #0f766e);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative;
+  }
+  .hud-mini {
+    position: absolute; bottom: 6px; left: 6px; padding: 2px 5px; font-size: 0.62rem;
+    background: rgba(0,0,0,.65); border: 1px solid #22c55e; color: #86efac; border-radius: 3px;
+  }
+  .hook-pill {
+    position: absolute; left: 18px; right: 18px; top: 42px; background: rgba(0,0,0,.78);
+    border: 1px solid var(--neon-gold); color: #fff; font-weight: 800; font-size: 0.74rem;
+    padding: 6px 8px; border-radius: 6px; text-align: center; z-index: 4;
+  }
+  .safe-right {
+    position: absolute; right: 6px; bottom: 88px; width: 44px; height: 175px;
+    background: rgba(239,68,68,.26); border: 1px dashed #fca5a5; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl;
+    font-size: 0.62rem; color: #fecaca; font-weight: 700; z-index: 5; pointer-events: none;
+  }
+  .safe-bottom {
+    position: absolute; left: 8px; right: 8px; bottom: 8px; height: 92px;
+    background: rgba(239,68,68,.24); border: 1px dashed #fca5a5; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.66rem; color: #fecaca; font-weight: 700; z-index: 5; pointer-events: none; text-align: center; padding: 4px;
+  }
+  .hidden { display: none !important; }
+
+  .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .gap-item { border-left: 3px solid var(--neon-pink); padding-left: 12px; margin-bottom: 14px; }
+  .gap-item h3 { font-size: 0.96rem; color: #fff; margin-bottom: 4px; }
+  .gap-item p { font-size: 0.84rem; color: var(--muted); }
+  .alert-box {
+    border: 1px solid rgba(245,158,11,.5); background: rgba(245,158,11,.08);
+    padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 0.86rem;
+  }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2,6,18,.78); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--neon-cyan); border-radius: 16px; max-width: 680px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="badge-top">GTA 6 Clipping Command Center</span>
+      <h1>GTA 6 Clip Factory &amp; Master Sheet</h1>
+      <p class="sub">Local FFmpeg 9:16 highlight clipper + Cross-Platform Master Sheet across YouTube Shorts, TikTok, Instagram Reels, X &amp; Kick/Snap. Built to solve the 6 missing pieces in OpusClip &amp; CapCut.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btn-export-csv">Export Master CSV</button>
+      <button class="btn btn-primary" id="btn-open-add">+ Log New Clip</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="kpi-label">Total Clips Tracked</div><div class="kpi-val" id="k-clips">-</div></div>
+    <div class="kpi"><div class="kpi-label">Multi-Platform Views</div><div class="kpi-val cyan" id="k-views">-</div></div>
+    <div class="kpi"><div class="kpi-label">Est. Bounty / CPM Payout</div><div class="kpi-val gold" id="k-payout">-</div></div>
+    <div class="kpi"><div class="kpi-label">Repost Opportunities</div><div class="kpi-val pink" id="k-reposts">-</div></div>
+    <div class="kpi"><div class="kpi-label">Radio Copyright Risks</div><div class="kpi-val warn" id="k-risks">-</div></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="master">Master Sheet Matrix</button>
+    <button class="tab-btn" data-tab="studio">FFmpeg Clip Studio &amp; Safe-Zone</button>
+    <button class="tab-btn" data-tab="radar">Repost &amp; Format Radar</button>
+    <button class="tab-btn" data-tab="gaps">6 Market Gaps Solved</button>
+  </nav>
+
+  <!-- TAB 1: MASTER SHEET -->
+  <section id="tab-master" class="panel active">
+    <div class="controls">
+      <input id="f-search" class="grow" placeholder="Search title, clip ID, source VOD, hook text...">
+      <select id="f-layout">
+        <option value="">All Layouts</option>
+        <option value="split_cam">split_cam</option>
+        <option value="blur_pillarbox">blur_pillarbox</option>
+        <option value="action_focus">action_focus</option>
+        <option value="cinematic_zoom">cinematic_zoom</option>
+      </select>
+      <select id="f-safety">
+        <option value="">All Audio Safety</option>
+        <option value="voice_plus_sfx">voice_plus_sfx</option>
+        <option value="radio_stripped">radio_stripped</option>
+        <option value="game_sfx_only">game_sfx_only</option>
+        <option value="licensed_bgm">licensed_bgm</option>
+        <option value="raw_risk">raw_risk (Alert!)</option>
+      </select>
+      <select id="f-repost">
+        <option value="">All Clips</option>
+        <option value="repost_only">Repost Winners Pending Only</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clip &amp; Source</th>
+            <th>Preset / Hook</th>
+            <th>Audio Safety</th>
+            <th>YT Shorts</th>
+            <th>TikTok</th>
+            <th>IG Reels</th>
+            <th>X / Kick</th>
+            <th>Total &amp; Payout</th>
+          </tr>
+        </thead>
+        <tbody id="master-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDIO & SAFE-ZONE -->
+  <section id="tab-studio" class="panel">
+    <div class="studio-grid">
+      <div class="card">
+        <h2>FFmpeg Gaming Clip Builder + Collision-Safe Registration</h2>
+        <div class="form-grid">
+          <div class="full">
+            <label>Source VOD Path / URL</label>
+            <input id="s-input" value="raw_vods/gta6_streamer_vod.mp4" style="width:100%">
+          </div>
+          <div>
+            <label>Start (sec)</label>
+            <input id="s-start" type="number" value="842">
+          </div>
+          <div>
+            <label>End (sec)</label>
+            <input id="s-end" type="number" value="871">
+          </div>
+          <div>
+            <label>Gaming Layout Preset</label>
+            <select id="s-layout" style="width:100%">
+              <option value="split_cam">split_cam (35% Cam + 65% Game)</option>
+              <option value="blur_pillarbox">blur_pillarbox (100% HUD &amp; Minimap Safe)</option>
+              <option value="action_focus">action_focus (9:16 Center Action)</option>
+              <option value="cinematic_zoom">cinematic_zoom (1.08x + Loudnorm)</option>
+            </select>
+          </div>
+          <div>
+            <label>Streamer Facecam Corner</label>
+            <select id="s-cam" style="width:100%">
+              <option value="top_left">top_left</option>
+              <option value="top_right">top_right</option>
+              <option value="bottom_left">bottom_left</option>
+              <option value="bottom_right">bottom_right</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Top Safe-Zone Hook Pill Text</label>
+            <input id="s-hook" value="WAIT FOR THE LIGHTING REFLECTION" style="width:100%">
+          </div>
+          <div>
+            <label>Clip Title (Master Sheet)</label>
+            <input id="s-title" value="Vice Nightclub Lighting Shock" style="width:100%">
+          </div>
+          <div>
+            <label>GTA Radio Strip (Content-ID Protection)</label>
+            <select id="s-strip" style="width:100%">
+              <option value="yes">Yes (--strip-audio -> radio_stripped)</option>
+              <option value="no">No (Keep Game/Voice Audio)</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="margin-top:14px">1. Find Non-Verbal Action Peaks (Audio Spikes + Scene Cuts)</label>
+        <div class="codebox" id="cmd-peaks"></div>
+
+        <label style="margin-top:12px">2. Cut 9:16 Clip &amp; Register to Master Sheet (with Timestamp Overlap Guard)</label>
+        <div class="codebox" id="cmd-cut"></div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn btn-primary" id="btn-copy-cut">Copy Cut &amp; Register Command</button>
+          <button class="btn" id="btn-copy-peaks">Copy Peak Detector Command</button>
+        </div>
+      </div>
+
+      <div class="card phone-stage">
+        <h2>Live 9:16 Platform Safe-Zone Inspector</h2>
+        <select id="s-safezone" style="width:100%">
+          <option value="tiktok">Preview Safe-Zone: TikTok UI Dead-Zones</option>
+          <option value="shorts">Preview Safe-Zone: YouTube Shorts UI Dead-Zones</option>
+          <option value="reels">Preview Safe-Zone: Instagram Reels UI Dead-Zones</option>
+          <option value="none">Hide Safe-Zone Overlay</option>
+        </select>
+
+        <div class="phone-frame">
+          <div class="hook-pill" id="pv-hook">WAIT FOR THE LIGHTING REFLECTION</div>
+          <div class="zone-cam" id="pv-cam">
+            <span>STREAMER FACECAM (35%)</span>
+            <small id="pv-corner" style="opacity:.85">Corner: top_left</small>
+          </div>
+          <div class="zone-game" id="pv-game">
+            <div class="game-169-box" id="pv-box">
+              <strong style="font-size:0.78rem">GTA 6 GAMEPLAY</strong>
+              <small style="font-size:0.65rem;color:#cbd5e1" id="pv-mode-label">Split-Cam Bottom 65%</small>
+              <span class="hud-mini">MINIMAP / HUD SAFE</span>
+            </div>
+          </div>
+          <div class="safe-right" id="pv-right">LIKE • COMMENT • SHARE UI</div>
+          <div class="safe-bottom" id="pv-bottom">PLATFORM CAPTION / SOUND BAR DEAD-ZONE (KEEP SUBTITLES ABOVE HERE)</div>
+        </div>
+        <p class="sub" style="text-align:center;font-size:0.78rem">Notice how the top hook pill stays above the lower UI zone and <code>blur_pillarbox</code> keeps the bottom-left GTA minimap out of the caption dead-zone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REPOST & FORMAT RADAR -->
+  <section id="tab-radar" class="panel">
+    <div id="radar-alerts"></div>
+    <div class="cards-2">
+      <div class="card">
+        <h2>Repost Opportunity Queue (Winners Missing on Other Platforms)</h2>
+        <div id="repost-list"></div>
+      </div>
+      <div class="card">
+        <h2>Layout Preset Performance Comparison</h2>
+        <div id="format-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MARKET GAPS -->
+  <section id="tab-gaps" class="panel">
+    <div class="card">
+      <h2>Deep Analysis: 6 Missing Features in Current Clipping Tools (OpusClip, Klap, CapCut)</h2>
+      <div style="margin-top:14px">
+        <div class="gap-item">
+          <h3>1. Transcript Bias vs. Non-Verbal GTA Action Peaks</h3>
+          <p>Podcast AI clippers ignore silent car chases, wanted-level chaos, and trailer frame breakdowns. <code>gta_clipper.py detect-peaks</code> scores FFmpeg audio spikes + visual scene cuts locally at zero credit cost.</p>
+        </div>
+        <div class="gap-item">
+          <h3>2. Blind 9:16 Crop Ruins Minimap, Wanted Stars &amp; Facecam</h3>
+          <p><code>split_cam</code> crops the exact streamer facecam corner into the top 35% and locks gameplay below; <code>blur_pillarbox</code> preserves 100% of the 16:9 HUD and subtitles.</p>
+        </div>
+        <div class="gap-item">
+          <h3>3. Zero Platform UI Safe-Zone Visibility Before Export</h3>
+          <p>Creators discover after posting that TikTok/Reels icons cover text. Our live Safe-Zone Inspector maps TikTok, Shorts, and Reels UI overlays right inside the Studio.</p>
+        </div>
+        <div class="gap-item">
+          <h3>4. "Reused Content" Demonetization &amp; GTA Radio Content-ID Traps</h3>
+          <p>In-game radio tracks silently kill ad revenue and clipping bounties. Built-in <code>--strip-audio</code> flags clips as <code>radio_stripped</code> and applies <code>loudnorm</code> + transformative hook framing.</p>
+        </div>
+        <div class="gap-item">
+          <h3>5. Timestamp Overlap &amp; Multi-Account Double-Posting</h3>
+          <p><code>master_sheet.py</code> rejects overlapping <code>[start_sec, end_sec]</code> cuts from the same VOD so teams don't upload duplicate segments.</p>
+        </div>
+        <div class="gap-item">
+          <h3>6. No Cross-Platform Master Sheet or Repost Winner Radar</h3>
+          <p>Tracks YouTube Shorts, TikTok, IG Reels, X, and Kick/Snap in one CSV/JSON sheet—surfacing clips that hit viral velocity on one platform before you forget to repost them everywhere else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ADD CLIP MODAL -->
+<div class="modal-backdrop" id="add-modal">
+  <div class="modal">
+    <h2 style="margin-bottom:12px">Log Clip to Local Master Sheet</h2>
+    <div class="form-grid">
+      <div><label>Title</label><input id="m-title" placeholder="Vice Beach Chase Stunt" style="width:100%"></div>
+      <div><label>Source VOD</label><input id="m-vod" placeholder="vod_stream_02.mp4" style="width:100%"></div>
+      <div><label>Start (sec)</label><input id="m-start" type="number" value="120" style="width:100%"></div>
+      <div><label>End (sec)</label><input id="m-end" type="number" value="148" style="width:100%"></div>
+      <div><label>Layout Preset</label>
+        <select id="m-layout" style="width:100%">
+          <option value="split_cam">split_cam</option>
+          <option value="blur_pillarbox">blur_pillarbox</option>
+          <option value="action_focus">action_focus</option>
+          <option value="cinematic_zoom">cinematic_zoom</option>
+        </select>
+      </div>
+      <div><label>Copyright Safety</label>
+        <select id="m-safety" style="width:100%">
+          <option value="voice_plus_sfx">voice_plus_sfx</option>
+          <option value="radio_stripped">radio_stripped</option>
+          <option value="game_sfx_only">game_sfx_only</option>
+          <option value="licensed_bgm">licensed_bgm</option>
+          <option value="raw_risk">raw_risk</option>
+        </select>
+      </div>
+      <div><label>YT Shorts Views</label><input id="m-yt" type="number" value="0" style="width:100%"></div>
+      <div><label>TikTok Views</label><input id="m-tt" type="number" value="0" style="width:100%"></div>
+      <div><label>IG Reels Views</label><input id="m-ig" type="number" value="0" style="width:100%"></div>
+      <div><label>Campaign CPM ($)</label><input id="m-cpm" type="number" step="0.25" value="1.50" style="width:100%"></div>
+    </div>
+    <p id="m-error" style="color:#fca5a5;font-size:0.8rem;margin-top:8px"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px">
+      <button class="btn" id="btn-close-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-clip">Save Clip (Checks Overlaps)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "gta6_clip_factory_extra_v1";
+let baseClips = [];
+let allClips = [];
+
+const fmtNum = (n) => Number(n || 0).toLocaleString();
+const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+function statusPill(status, views, url) {
+  const st = status || "Not Posted";
+  let cls = "pill-pend";
+  if (st === "Viral Winner") cls = "pill-win";
+  else if (st === "Posted") cls = "pill-post";
+  const link = url ? `<a href="${esc(url)}" target="_blank" style="color:var(--neon-cyan);text-decoration:none">link</a>` : "";
+  return `<span class="pill ${cls}">${esc(st)}</span><span class="small-sub num">${fmtNum(views)} ${link}</span>`;
+}
+
+function safetyPill(tag) {
+  if (tag === "raw_risk") return `<span class="pill pill-risk">raw_risk (! Strip Audio)</span>`;
+  return `<span class="pill pill-safe">${esc(tag)}</span>`;
+}
+
+function computeClip(c) {
+  const yt = Number(c.youtube_shorts_views || 0);
+  const tt = Number(c.tiktok_views || 0);
+  const ig = Number(c.instagram_reels_views || 0);
+  const xw = Number(c.x_twitter_views || 0);
+  const ks = Number(c.kick_snap_views || 0);
+  const total_views = yt + tt + ig + xw + ks;
+  const cpm = Number(c.campaign_cpm_usd || 1.25);
+  const est_payout_usd = Math.round((total_views / 1000) * cpm * 100) / 100;
+  const platforms = [
+    ["youtube_shorts", c.youtube_shorts_status, yt],
+    ["tiktok", c.tiktok_status, tt],
+    ["instagram_reels", c.instagram_reels_status, ig],
+    ["x_twitter", c.x_twitter_status, xw],
+    ["kick_snap", c.kick_snap_status, ks],
+  ];
+  const pending_platforms = platforms.filter(([, s]) => !s || ["Not Posted", "Cut", "Draft"].includes(s)).map(([p]) => p);
+  const sortedP = [...platforms].sort((a, b) => b[2] - a[2]);
+  return {
+    ...c,
+    total_views,
+    est_payout_usd,
+    top_platform: sortedP[0][2] > 0 ? sortedP[0][0] : "none",
+    top_views: sortedP[0][2],
+    pending_platforms,
+    repost_priority: sortedP[0][2] >= 25000 && pending_platforms.length > 0,
+  };
+}
+
+function mergeLocalClips() {
+  let extras = [];
+  try { extras = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+  const map = new Map();
+  [...baseClips, ...extras].forEach(r => map.set(r.clip_id, computeClip(r)));
+  allClips = [...map.values()];
+}
+
+function renderDashboard() {
+  const totalViews = allClips.reduce((s, c) => s + c.total_views, 0);
+  const totalPayout = allClips.reduce((s, c) => s + c.est_payout_usd, 0);
+  const reposts = allClips.filter(c => c.repost_priority);
+  const risks = allClips.filter(c => c.copyright_safety === "raw_risk");
+
+  document.getElementById("k-clips").textContent = allClips.length;
+  document.getElementById("k-views").textContent = fmtNum(totalViews);
+  document.getElementById("k-payout").textContent = `$${totalPayout.toFixed(2)}`;
+  document.getElementById("k-reposts").textContent = reposts.length;
+  document.getElementById("k-risks").textContent = risks.length;
+
+  const q = document.getElementById("f-search").value.toLowerCase();
+  const fl = document.getElementById("f-layout").value;
+  const fs = document.getElementById("f-safety").value;
+  const fr = document.getElementById("f-repost").value;
+
+  const filtered = allClips.filter(c => {
+    if (fl && c.layout_preset !== fl) return false;
+    if (fs && c.copyright_safety !== fs) return false;
+    if (fr === "repost_only" && !c.repost_priority) return false;
+    if (q) {
+      const hay = `${c.clip_id} ${c.title} ${c.source_vod} ${c.hook_text}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => b.total_views - a.total_views);
+
+  document.getElementById("master-tbody").innerHTML = filtered.map(c => `
+    <tr>
+      <td>
+        <strong>${esc(c.clip_id)}</strong> — ${esc(c.title)}
+        <span class="small-sub">${esc(c.source_vod)} (${esc(c.start_sec)}s–${esc(c.end_sec)}s)</span>
+      </td>
+      <td>
+        <span class="pill pill-fmt">${esc(c.layout_preset)}</span>
+        <span class="small-sub">Hook ${esc(c.hook_variant)}: "${esc(c.hook_text || "-")}"</span>
+      </td>
+      <td>${safetyPill(c.copyright_safety)}</td>
+      <td>${statusPill(c.youtube_shorts_status, c.youtube_shorts_views, c.youtube_shorts_url)}</td>
+      <td>${statusPill(c.tiktok_status, c.tiktok_views, c.tiktok_url)}</td>
+      <td>${statusPill(c.instagram_reels_status, c.instagram_reels_views, c.instagram_reels_url)}</td>
+      <td>
+        <span class="small-sub">X: ${fmtNum(c.x_twitter_views)}</span>
+        <span class="small-sub">Kick: ${fmtNum(c.kick_snap_views)}</span>
+      </td>
+      <td>
+        <span class="num" style="color:var(--neon-cyan)">${fmtNum(c.total_views)}</span>
+        <span class="small-sub">$${c.est_payout_usd.toFixed(2)} (@$${esc(c.campaign_cpm_usd)} CPM)</span>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--muted)">No clips match current filters.</td></tr>`;
+
+  // Repost & Risk Radar
+  document.getElementById("radar-alerts").innerHTML = risks.length
+    ? `<div class="alert-box"><strong>Copyright Guard Warning:</strong> ${risks.map(r => `${esc(r.clip_id)} (${esc(r.title)})`).join(", ")} flagged as <code>raw_risk</code> (background GTA radio detected). Re-run with <code>--strip-audio</code> before uploading to monetized channels.</div>`
+    : "";
+
+  document.getElementById("repost-list").innerHTML = reposts.length
+    ? reposts.map(r => `
+        <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+          <strong>${esc(r.clip_id)} — ${esc(r.title)}</strong>
+          <div class="small-sub">Winner on <strong>${esc(r.top_platform)}</strong> (${fmtNum(r.top_views)} views)</div>
+          <div style="margin-top:6px">Missing on: ${r.pending_platforms.map(p => `<span class="pill pill-pend">${esc(p)}</span>`).join(" ")}</div>
+        </div>`).join("")
+    : `<p class="sub">All high-performing clips are distributed!</p>`;
+
+  const fmtMap = {};
+  allClips.forEach(c => {
+    fmtMap[c.layout_preset] = fmtMap[c.layout_preset] || { clips: 0, views: 0 };
+    fmtMap[c.layout_preset].clips += 1;
+    fmtMap[c.layout_preset].views += c.total_views;
+  });
+  document.getElementById("format-list").innerHTML = Object.entries(fmtMap)
+    .sort((a, b) => (b[1].views / b[1].clips) - (a[1].views / a[1].clips))
+    .map(([k, v]) => `
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <div><span class="pill pill-fmt">${esc(k)}</span><span class="small-sub">${v.clips} clip(s)</span></div>
+        <div class="num">${fmtNum(Math.round(v.views / v.clips))} avg views</div>
+      </div>`).join("");
+}
+
+function updateStudio() {
+  const inp = document.getElementById("s-input").value.trim() || "raw_vod.mp4";
+  const st = document.getElementById("s-start").value || 0;
+  const en = document.getElementById("s-end").value || 30;
+  const lay = document.getElementById("s-layout").value;
+  const cam = document.getElementById("s-cam").value;
+  const hook = document.getElementById("s-hook").value.trim();
+  const title = document.getElementById("s-title").value.trim() || "GTA6 Clip";
+  const strip = document.getElementById("s-strip").value === "yes";
+  const safeMode = document.getElementById("s-safezone").value;
+
+  document.getElementById("cmd-peaks").textContent =
+    `python gta_clipper.py detect-peaks --input "${inp}" --top-n 5 --clip-len ${Math.max(10, Number(en) - Number(st) || 28)}`;
+
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "clip";
+  const hookArg = hook ? ` --hook-text "${hook.replace(/"/g, '\\"')}"` : "";
+  const stripArg = strip ? " --strip-audio" : "";
+  document.getElementById("cmd-cut").textContent =
+    `python gta_clipper.py cut --input "${inp}" --output "clips/${slug}.mp4" --start ${st} --end ${en} --layout ${lay} --facecam-corner ${cam}${hookArg}${stripArg} --register --title "${title.replace(/"/g, '\\"')}"`;
+
+  // Update visual 9:16 phone preview
+  document.getElementById("pv-hook").textContent = hook || "NO HOOK TEXT";
+  document.getElementById("pv-hook").classList.toggle("hidden", !hook);
+  document.getElementById("pv-corner").textContent = `Corner: ${cam}`;
+
+  const pvCam = document.getElementById("pv-cam");
+  const pvGame = document.getElementById("pv-game");
+  const pvBox = document.getElementById("pv-box");
+  const pvLabel = document.getElementById("pv-mode-label");
+
+  pvCam.classList.toggle("hidden", lay !== "split_cam");
+  pvGame.classList.toggle("full-h", lay !== "split_cam");
+  pvGame.classList.toggle("blur-bg", lay === "blur_pillarbox");
+
+  if (lay === "split_cam") {
+    pvBox.style.height = "155px";
+    pvLabel.textContent = "Split-Cam Bottom 65% (Clean 16:9)";
+  } else if (lay === "blur_pillarbox") {
+    pvBox.style.height = "152px";
+    pvLabel.textContent = "16:9 Sharp Center + Motion Blur BG";
+  } else if (lay === "action_focus") {
+    pvBox.style.height = "100%";
+    pvLabel.textContent = "Full 9:16 Center Action Crop";
+  } else {
+    pvBox.style.height = "100%";
+    pvLabel.textContent = "1.08x Punch-In + Audio Loudnorm";
+  }
+
+  const showSafe = safeMode !== "none";
+  document.getElementById("pv-right").classList.toggle("hidden", !showSafe);
+  document.getElementById("pv-bottom").classList.toggle("hidden", !showSafe);
+  if (safeMode === "shorts") document.getElementById("pv-bottom").textContent = "YOUTUBE SHORTS TITLE & CHANNEL DEAD-ZONE";
+  else if (safeMode === "reels") document.getElementById("pv-bottom").textContent = "INSTAGRAM REELS CAPTION & AUDIO DEAD-ZONE";
+  else document.getElementById("pv-bottom").textContent = "TIKTOK CAPTION & SOUND BAR DEAD-ZONE (KEEP SUBTITLES ABOVE HERE)";
+}
+
+// Navigation & Events
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+["f-search", "f-layout", "f-safety", "f-repost"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderDashboard)
+);
+["s-input", "s-start", "s-end", "s-layout", "s-cam", "s-hook", "s-title", "s-strip", "s-safezone"].forEach(id =>
+  document.getElementById(id).addEventListener("input", updateStudio)
+);
+
+document.getElementById("btn-copy-cut").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("cmd-cut").textContent);
+  document.getElementById("btn-copy-cut").textContent = "Copied!";
+  setTimeout(() => document.getElementById("btn-copy-cut").textContent = "Copy Cut & Register Command", 1400);
+});
+document.getElementById("btn-copy-peaks").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("cmd-peaks").textContent);
+  document.getElementById("btn-copy-peaks").textContent = "Copied!";
+  setTimeout(() => document.getElementById("btn-copy-peaks").textContent = "Copy Peak Detector Command", 1400);
+});
+
+// Modal handling with overlap check
+const modal = document.getElementById("add-modal");
+document.getElementById("btn-open-add").onclick = () => { modal.classList.add("open"); document.getElementById("m-error").textContent = ""; };
+document.getElementById("btn-close-modal").onclick = () => modal.classList.remove("open");
+
+document.getElementById("btn-save-clip").onclick = () => {
+  const title = document.getElementById("m-title").value.trim();
+  const vod = document.getElementById("m-vod").value.trim();
+  const st = Number(document.getElementById("m-start").value);
+  const en = Number(document.getElementById("m-end").value);
+  const errEl = document.getElementById("m-error");
+  if (!title || !vod || en <= st) {
+    errEl.textContent = "Please provide Title, Source VOD, and valid End > Start seconds.";
+    return;
+  }
+  const overlap = allClips.find(c =>
+    (c.source_vod || "").toLowerCase() === vod.toLowerCase() &&
+    st < Number(c.end_sec) && en > Number(c.start_sec)
+  );
+  if (overlap) {
+    errEl.textContent = `Timestamp overlap detected on ${vod} (${st}s-${en}s collides with ${overlap.clip_id})!`;
+    return;
+  }
+  const yt = Number(document.getElementById("m-yt").value || 0);
+  const tt = Number(document.getElementById("m-tt").value || 0);
+  const ig = Number(document.getElementById("m-ig").value || 0);
+  const nextId = `GTA6-${String(allClips.length + 1).padStart(3, "0")}`;
+  const entry = {
+    clip_id: nextId,
+    title,
+    source_vod: vod,
+    start_sec: st,
+    end_sec: en,
+    duration_sec: en - st,
+    layout_preset: document.getElementById("m-layout").value,
+    facecam_corner: "top_left",
+    hook_text: "Added via UI",
+    hook_variant: "A",
+    copyright_safety: document.getElementById("m-safety").value,
+    campaign_cpm_usd: document.getElementById("m-cpm").value,
+    youtube_shorts_status: yt >= 100000 ? "Viral Winner" : (yt > 0 ? "Posted" : "Not Posted"),
+    youtube_shorts_views: yt,
+    tiktok_status: tt >= 100000 ? "Viral Winner" : (tt > 0 ? "Posted" : "Not Posted"),
+    tiktok_views: tt,
+    instagram_reels_status: ig >= 100000 ? "Viral Winner" : (ig > 0 ? "Posted" : "Not Posted"),
+    instagram_reels_views: ig,
+    x_twitter_status: "Not Posted", x_twitter_views: 0,
+    kick_snap_status: "Not Posted", kick_snap_views: 0,
+  };
+  let extras = [];
+  try { extras = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+  extras.push(entry);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(extras));
+  mergeLocalClips();
+  renderDashboard();
+  modal.classList.remove("open");
+};
+
+document.getElementById("btn-export-csv").onclick = () => {
+  const cols = [
+    "clip_id","title","source_vod","start_sec","end_sec","duration_sec","layout_preset",
+    "facecam_corner","hook_text","hook_variant","copyright_safety","campaign_cpm_usd",
+    "youtube_shorts_status","youtube_shorts_views","tiktok_status","tiktok_views",
+    "instagram_reels_status","instagram_reels_views","x_twitter_status","x_twitter_views"
+  ];
+  const lines = [cols.join(",")];
+  allClips.forEach(c => {
+    lines.push(cols.map(k => `"${String(c[k] ?? "").replace(/"/g, '""')}"`).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "master_clips.csv";
+  a.click();
+};
+
+fetch("data/master_tracker.json")
+  .then(r => r.json())
+  .then(data => {
+    baseClips = data.clips || [];
+    mergeLocalClips();
+    renderDashboard();
+  })
+  .catch(() => {
+    mergeLocalClips();
+    renderDashboard();
+  });
+updateStudio();
+</script>
+</body>
+</html>
