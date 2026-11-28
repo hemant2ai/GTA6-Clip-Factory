@@ -1,164 +1,66 @@
 {
-  "generated_at": "2026-11-28T11:29:46Z",
-  "total_clips": 6,
-  "total_views": 2562500,
-  "total_est_payout_usd": 4083.95,
-  "avg_views_per_clip": 427083,
-  "repost_opportunities_count": 5,
-  "breakout_clips_count": 4,
-  "raw_risk_clips": 1,
-  "tracked_accounts_count": 6,
+  "generated_at": "2026-11-28T11:31:02Z",
+  "total_clips": 1,
+  "total_views": 45000,
+  "total_est_payout_usd": 67.5,
+  "avg_views_per_clip": 45000,
+  "repost_opportunities_count": 1,
+  "breakout_clips_count": 1,
+  "raw_risk_clips": 0,
+  "tracked_accounts_count": 1,
   "timestamp_bank_count": 6,
   "platform_totals": {
-    "youtube_shorts": 724000,
-    "tiktok": 1504500,
-    "instagram_reels": 210000,
-    "x_twitter": 105000,
-    "kick_snap": 19000
+    "youtube_shorts": 0,
+    "tiktok": 45000,
+    "instagram_reels": 0,
+    "x_twitter": 0,
+    "kick_snap": 0
   },
   "platform_posted_counts": {
-    "youtube_shorts": 4,
-    "tiktok": 6,
-    "instagram_reels": 2,
-    "x_twitter": 2,
-    "kick_snap": 1
+    "youtube_shorts": 0,
+    "tiktok": 1,
+    "instagram_reels": 0,
+    "x_twitter": 0,
+    "kick_snap": 0
   },
   "format_performance": {
-    "blur_pillarbox": {
-      "clips": 1,
-      "views": 1064000,
-      "payout_usd": 1596.0,
-      "avg_views": 1064000
-    },
     "split_cam": {
-      "clips": 3,
-      "views": 811500,
-      "payout_usd": 1502.7,
-      "avg_views": 270500
-    },
-    "cinematic_zoom": {
       "clips": 1,
-      "views": 506000,
-      "payout_usd": 759.0,
-      "avg_views": 506000
-    },
-    "action_focus": {
-      "clips": 1,
-      "views": 181000,
-      "payout_usd": 226.25,
-      "avg_views": 181000
+      "views": 45000,
+      "payout_usd": 67.5,
+      "avg_views": 45000
     }
   },
   "safety_breakdown": {
-    "voice_plus_sfx": 2,
-    "radio_stripped": 1,
-    "game_sfx_only": 1,
-    "licensed_bgm": 1,
-    "raw_risk": 1
+    "radio_stripped": 1
   },
   "repost_queue": [
     {
-      "clip_id": "GTA6-001",
-      "title": "Leonida Bridge Muddin Detail Breakdown",
+      "clip_id": "GTA6-201",
+      "title": "Leonida Highway Chase",
       "top_platform": "tiktok",
-      "top_views": 540000,
+      "top_views": 45000,
       "pending_platforms": [
-        "kick_snap"
-      ],
-      "hook_variant": "A",
-      "copyright_safety": "voice_plus_sfx"
-    },
-    {
-      "clip_id": "GTA6-002",
-      "title": "Streamer Jumps Out of Chair at Night Club Scene",
-      "top_platform": "tiktok",
-      "top_views": 420000,
-      "pending_platforms": [
+        "youtube_shorts",
         "instagram_reels",
         "x_twitter",
         "kick_snap"
       ],
       "hook_variant": "A",
       "copyright_safety": "radio_stripped"
-    },
-    {
-      "clip_id": "GTA6-003",
-      "title": "Vice Beach Hair Physics 60fps Zoom",
-      "top_platform": "youtube_shorts",
-      "top_views": 275000,
-      "pending_platforms": [
-        "instagram_reels",
-        "kick_snap"
-      ],
-      "hook_variant": "B",
-      "copyright_safety": "voice_plus_sfx"
-    },
-    {
-      "clip_id": "GTA6-004",
-      "title": "FiveM Vice City Helicopter Pursuit Clutch",
-      "top_platform": "tiktok",
-      "top_views": 265000,
-      "pending_platforms": [
-        "youtube_shorts",
-        "instagram_reels",
-        "x_twitter"
-      ],
-      "hook_variant": "A",
-      "copyright_safety": "game_sfx_only"
-    },
-    {
-      "clip_id": "GTA6-005",
-      "title": "Lucia Store Drift Chase Slow-Mo Cut",
-      "top_platform": "tiktok",
-      "top_views": 71000,
-      "pending_platforms": [
-        "x_twitter",
-        "kick_snap"
-      ],
-      "hook_variant": "A",
-      "copyright_safety": "licensed_bgm"
     }
   ],
   "breakout_clips": [
     {
-      "clip_id": "GTA6-002",
-      "title": "Streamer Jumps Out of Chair at Night Club Scene",
-      "views_delta_recent": 214000,
-      "total_views": 509000,
-      "pending_platforms": [
-        "instagram_reels",
-        "x_twitter",
-        "kick_snap"
-      ]
-    },
-    {
-      "clip_id": "GTA6-001",
-      "title": "Leonida Bridge Muddin Detail Breakdown",
-      "views_delta_recent": 154000,
-      "total_views": 1064000,
-      "pending_platforms": [
-        "kick_snap"
-      ]
-    },
-    {
-      "clip_id": "GTA6-003",
-      "title": "Vice Beach Hair Physics 60fps Zoom",
-      "views_delta_recent": 94000,
-      "total_views": 506000,
-      "pending_platforms": [
-        "instagram_reels",
-        "kick_snap"
-      ]
-    },
-    {
-      "clip_id": "GTA6-004",
-      "title": "FiveM Vice City Helicopter Pursuit Clutch",
-      "views_delta_recent": 89000,
-      "total_views": 284000,
+      "clip_id": "GTA6-201",
+      "title": "Leonida Highway Chase",
+      "views_delta_recent": 35000,
+      "total_views": 45000,
       "pending_platforms": [
         "youtube_shorts",
         "instagram_reels",
-        "x_twitter"
+        "x_twitter",
+        "kick_snap"
       ]
     }
   ],
@@ -169,224 +71,47 @@
       "cap_per_clip_usd": 1000.0,
       "cpm_override": null
     },
-    "qualifying_count": 5,
-    "disqualified_count": 1,
-    "total_bounty_usd": 3469.45,
+    "qualifying_count": 1,
+    "disqualified_count": 0,
+    "total_bounty_usd": 67.5,
     "qualifying": [
       {
-        "clip_id": "GTA6-001",
-        "title": "Leonida Bridge Muddin Detail Breakdown",
-        "duration_sec": 28.0,
-        "copyright_safety": "voice_plus_sfx",
-        "total_views": 1064000,
-        "cpm_usd": 1.5,
-        "payout_usd": 1000.0,
-        "qualified": true,
-        "reasons": []
-      },
-      {
-        "clip_id": "GTA6-002",
-        "title": "Streamer Jumps Out of Chair at Night Club Scene",
-        "duration_sec": 29.0,
+        "clip_id": "GTA6-201",
+        "title": "Leonida Highway Chase",
+        "duration_sec": 25.0,
         "copyright_safety": "radio_stripped",
-        "total_views": 509000,
-        "cpm_usd": 1.8,
-        "payout_usd": 916.2,
-        "qualified": true,
-        "reasons": []
-      },
-      {
-        "clip_id": "GTA6-003",
-        "title": "Vice Beach Hair Physics 60fps Zoom",
-        "duration_sec": 24.0,
-        "copyright_safety": "voice_plus_sfx",
-        "total_views": 506000,
+        "total_views": 45000,
         "cpm_usd": 1.5,
-        "payout_usd": 759.0,
-        "qualified": true,
-        "reasons": []
-      },
-      {
-        "clip_id": "GTA6-004",
-        "title": "FiveM Vice City Helicopter Pursuit Clutch",
-        "duration_sec": 32.0,
-        "copyright_safety": "game_sfx_only",
-        "total_views": 284000,
-        "cpm_usd": 2.0,
-        "payout_usd": 568.0,
-        "qualified": true,
-        "reasons": []
-      },
-      {
-        "clip_id": "GTA6-005",
-        "title": "Lucia Store Drift Chase Slow-Mo Cut",
-        "duration_sec": 16.0,
-        "copyright_safety": "licensed_bgm",
-        "total_views": 181000,
-        "cpm_usd": 1.25,
-        "payout_usd": 226.25,
+        "payout_usd": 67.5,
         "qualified": true,
         "reasons": []
       }
     ],
-    "disqualified": [
-      {
-        "clip_id": "GTA6-006",
-        "title": "Alligator Gas Station Easter Egg Check",
-        "duration_sec": 28.0,
-        "copyright_safety": "raw_risk",
-        "total_views": 18500,
-        "cpm_usd": 1.0,
-        "payout_usd": 0.0,
-        "qualified": false,
-        "reasons": [
-          "Copyright risk (raw_risk radio audio)"
-        ]
-      }
-    ]
+    "disqualified": []
   },
   "accounts_summary": [
     {
-      "account_handle": "@VicePhysicsEN",
-      "platform": "youtube_shorts",
-      "language": "EN",
-      "posts": 2,
-      "views": 587000
-    },
-    {
-      "account_handle": "@vice.physics",
+      "account_handle": "@ViceEN",
       "platform": "tiktok",
       "language": "EN",
       "posts": 1,
-      "views": 540000
-    },
-    {
-      "account_handle": "@clipbounty.live",
-      "platform": "tiktok",
-      "language": "EN",
-      "posts": 1,
-      "views": 420000
-    },
-    {
-      "account_handle": "@rp.clutches",
-      "platform": "tiktok",
-      "language": "EN",
-      "posts": 1,
-      "views": 265000
-    },
-    {
-      "account_handle": "@vicephysics.ig",
-      "platform": "instagram_reels",
-      "language": "EN",
-      "posts": 1,
-      "views": 148000
-    },
-    {
-      "account_handle": "@ClipBountyYT",
-      "platform": "youtube_shorts",
-      "language": "EN",
-      "posts": 1,
-      "views": 89000
+      "views": 45000
     }
   ],
   "posting_log": [
     {
       "post_id": "POST-001",
-      "clip_id": "GTA6-001",
-      "platform": "youtube_shorts",
-      "account_handle": "@VicePhysicsEN",
-      "language": "EN",
-      "status": "Viral Winner",
-      "views": "312000",
-      "likes": "19400",
-      "comments": "640",
-      "url": "https://youtube.com/shorts/demo001",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-002",
-      "clip_id": "GTA6-001",
+      "clip_id": "GTA6-201",
       "platform": "tiktok",
-      "account_handle": "@vice.physics",
-      "language": "EN",
-      "status": "Viral Winner",
-      "views": "540000",
-      "likes": "48200",
-      "comments": "1820",
-      "url": "https://tiktok.com/@cliphub/demo001",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-003",
-      "clip_id": "GTA6-001",
-      "platform": "instagram_reels",
-      "account_handle": "@vicephysics.ig",
+      "account_handle": "@ViceEN",
       "language": "EN",
       "status": "Posted",
-      "views": "148000",
-      "likes": "9100",
-      "comments": "210",
-      "url": "https://instagram.com/reel/demo001",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-004",
-      "clip_id": "GTA6-002",
-      "platform": "tiktok",
-      "account_handle": "@clipbounty.live",
-      "language": "EN",
-      "status": "Viral Winner",
-      "views": "420000",
-      "likes": "39000",
-      "comments": "1150",
-      "url": "https://tiktok.com/@cliphub/demo002",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-005",
-      "clip_id": "GTA6-002",
-      "platform": "youtube_shorts",
-      "account_handle": "@ClipBountyYT",
-      "language": "EN",
-      "status": "Posted",
-      "views": "89000",
-      "likes": "4800",
-      "comments": "130",
-      "url": "https://youtube.com/shorts/demo002",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-006",
-      "clip_id": "GTA6-003",
-      "platform": "youtube_shorts",
-      "account_handle": "@VicePhysicsEN",
-      "language": "EN",
-      "status": "Viral Winner",
-      "views": "275000",
-      "likes": "15200",
-      "comments": "510",
-      "url": "https://youtube.com/shorts/demo003",
-      "posted_at": "2026-11-26",
-      "last_synced_at": "2026-11-28T11:00:00Z"
-    },
-    {
-      "post_id": "POST-007",
-      "clip_id": "GTA6-004",
-      "platform": "tiktok",
-      "account_handle": "@rp.clutches",
-      "language": "EN",
-      "status": "Viral Winner",
-      "views": "265000",
-      "likes": "22400",
-      "comments": "740",
-      "url": "https://tiktok.com/@cliphub/demo004",
-      "posted_at": "2026-11-27",
-      "last_synced_at": "2026-11-28T11:00:00Z"
+      "views": "45000",
+      "likes": "3200",
+      "comments": "95",
+      "url": "https://tiktok.com/@viceen/video/12345",
+      "posted_at": "2026-11-28",
+      "last_synced_at": "2026-11-28T11:31:02Z"
     }
   ],
   "timestamps_bank": [
@@ -483,276 +208,26 @@
   ],
   "clips": [
     {
-      "clip_id": "GTA6-001",
-      "title": "Leonida Bridge Muddin Detail Breakdown",
-      "source_vod": "trailer1_4k_source.mp4",
-      "start_sec": "18",
-      "end_sec": "46",
-      "duration_sec": "28",
-      "layout_preset": "blur_pillarbox",
-      "facecam_corner": "top_left",
-      "hook_text": "Rockstar hid 4 physics details here",
-      "hook_variant": "A",
-      "copyright_safety": "voice_plus_sfx",
-      "campaign_cpm_usd": "1.50",
-      "output_file": "clips/GTA6-001.mp4",
-      "created_at": "2026-11-26",
-      "youtube_shorts_status": "Viral Winner",
-      "youtube_shorts_views": "312000",
-      "youtube_shorts_url": "https://youtube.com/shorts/demo001",
-      "tiktok_status": "Viral Winner",
-      "tiktok_views": "540000",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo001",
-      "instagram_reels_status": "Posted",
-      "instagram_reels_views": "148000",
-      "instagram_reels_url": "https://instagram.com/reel/demo001",
-      "x_twitter_status": "Posted",
-      "x_twitter_views": "64000",
-      "x_twitter_url": "https://x.com/cliphub/status/demo001",
-      "kick_snap_status": "Not Posted",
-      "kick_snap_views": "0",
-      "kick_snap_url": "",
-      "notes": "Top-performing blur_pillarbox preserves bottom subtitles",
-      "total_views": 1064000,
-      "views_delta_recent": 154000,
-      "is_breakout": true,
-      "est_payout_usd": 1596.0,
-      "top_platform": "tiktok",
-      "top_views": 540000,
-      "pending_platforms": [
-        "kick_snap"
-      ],
-      "repost_priority": true,
-      "account_posts_count": 3,
-      "accounts": [
-        "@VicePhysicsEN",
-        "@vice.physics",
-        "@vicephysics.ig"
-      ],
-      "languages": [
-        "EN"
-      ]
-    },
-    {
-      "clip_id": "GTA6-002",
-      "title": "Streamer Jumps Out of Chair at Night Club Scene",
-      "source_vod": "streamer_react_vod_1.mp4",
-      "start_sec": "842",
-      "end_sec": "871",
-      "duration_sec": "29",
+      "clip_id": "GTA6-201",
+      "title": "Leonida Highway Chase",
+      "source_vod": "vod_x.mp4",
+      "start_sec": "5",
+      "end_sec": "30",
+      "duration_sec": "25",
       "layout_preset": "split_cam",
       "facecam_corner": "top_left",
-      "hook_text": "WAIT FOR THE LIGHTING REFLECTION",
+      "hook_text": "",
       "hook_variant": "A",
       "copyright_safety": "radio_stripped",
-      "campaign_cpm_usd": "1.80",
-      "output_file": "clips/GTA6-002.mp4",
-      "created_at": "2026-11-26",
-      "youtube_shorts_status": "Posted",
-      "youtube_shorts_views": "89000",
-      "youtube_shorts_url": "https://youtube.com/shorts/demo002",
-      "tiktok_status": "Viral Winner",
-      "tiktok_views": "420000",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo002",
-      "instagram_reels_status": "Not Posted",
-      "instagram_reels_views": "0",
-      "instagram_reels_url": "",
-      "x_twitter_status": "Not Posted",
-      "x_twitter_views": "0",
-      "x_twitter_url": "",
-      "kick_snap_status": "Not Posted",
-      "kick_snap_views": "0",
-      "kick_snap_url": "",
-      "notes": "Hot TikTok winner -> Repost ASAP to IG Reels and X",
-      "total_views": 509000,
-      "views_delta_recent": 214000,
-      "is_breakout": true,
-      "est_payout_usd": 916.2,
-      "top_platform": "tiktok",
-      "top_views": 420000,
-      "pending_platforms": [
-        "instagram_reels",
-        "x_twitter",
-        "kick_snap"
-      ],
-      "repost_priority": true,
-      "account_posts_count": 2,
-      "accounts": [
-        "@ClipBountyYT",
-        "@clipbounty.live"
-      ],
-      "languages": [
-        "EN"
-      ]
-    },
-    {
-      "clip_id": "GTA6-003",
-      "title": "Vice Beach Hair Physics 60fps Zoom",
-      "source_vod": "trailer1_4k_source.mp4",
-      "start_sec": "48",
-      "end_sec": "72",
-      "duration_sec": "24",
-      "layout_preset": "cinematic_zoom",
-      "facecam_corner": "top_right",
-      "hook_text": "2013 vs 2026 NPC Physics Check",
-      "hook_variant": "B",
-      "copyright_safety": "voice_plus_sfx",
       "campaign_cpm_usd": "1.50",
-      "output_file": "clips/GTA6-003.mp4",
-      "created_at": "2026-11-26",
-      "youtube_shorts_status": "Viral Winner",
-      "youtube_shorts_views": "275000",
-      "youtube_shorts_url": "https://youtube.com/shorts/demo003",
-      "tiktok_status": "Posted",
-      "tiktok_views": "190000",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo003",
-      "instagram_reels_status": "Not Posted",
-      "instagram_reels_views": "0",
-      "instagram_reels_url": "",
-      "x_twitter_status": "Posted",
-      "x_twitter_views": "41000",
-      "x_twitter_url": "https://x.com/cliphub/status/demo003",
-      "kick_snap_status": "Not Posted",
-      "kick_snap_views": "0",
-      "kick_snap_url": "",
-      "notes": "Hook B comparison drove 42% higher retention on Shorts",
-      "total_views": 506000,
-      "views_delta_recent": 94000,
-      "is_breakout": true,
-      "est_payout_usd": 759.0,
-      "top_platform": "youtube_shorts",
-      "top_views": 275000,
-      "pending_platforms": [
-        "instagram_reels",
-        "kick_snap"
-      ],
-      "repost_priority": true,
-      "account_posts_count": 1,
-      "accounts": [
-        "@VicePhysicsEN"
-      ],
-      "languages": [
-        "EN"
-      ]
-    },
-    {
-      "clip_id": "GTA6-004",
-      "title": "FiveM Vice City Helicopter Pursuit Clutch",
-      "source_vod": "rp_heist_vod_04.mp4",
-      "start_sec": "2110",
-      "end_sec": "2142",
-      "duration_sec": "32",
-      "layout_preset": "split_cam",
-      "facecam_corner": "bottom_right",
-      "hook_text": "1 HP escape past the drawbridge",
-      "hook_variant": "A",
-      "copyright_safety": "game_sfx_only",
-      "campaign_cpm_usd": "2.00",
-      "output_file": "clips/GTA6-004.mp4",
-      "created_at": "2026-11-27",
-      "youtube_shorts_status": "Cut",
-      "youtube_shorts_views": "0",
-      "youtube_shorts_url": "",
-      "tiktok_status": "Viral Winner",
-      "tiktok_views": "265000",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo004",
-      "instagram_reels_status": "Cut",
-      "instagram_reels_views": "0",
-      "instagram_reels_url": "",
-      "x_twitter_status": "Not Posted",
-      "x_twitter_views": "0",
-      "x_twitter_url": "",
-      "kick_snap_status": "Posted",
-      "kick_snap_views": "19000",
-      "kick_snap_url": "https://kick.com/cliphub/demo004",
-      "notes": "Audio spike peak detected automatically by gta_clipper",
-      "total_views": 284000,
-      "views_delta_recent": 89000,
-      "is_breakout": true,
-      "est_payout_usd": 568.0,
-      "top_platform": "tiktok",
-      "top_views": 265000,
-      "pending_platforms": [
-        "youtube_shorts",
-        "instagram_reels",
-        "x_twitter"
-      ],
-      "repost_priority": true,
-      "account_posts_count": 1,
-      "accounts": [
-        "@rp.clutches"
-      ],
-      "languages": [
-        "EN"
-      ]
-    },
-    {
-      "clip_id": "GTA6-005",
-      "title": "Lucia Store Drift Chase Slow-Mo Cut",
-      "source_vod": "trailer1_4k_source.mp4",
-      "start_sec": "74",
-      "end_sec": "90",
-      "duration_sec": "16",
-      "layout_preset": "action_focus",
-      "facecam_corner": "top_left",
-      "hook_text": "The tire smoke reacts to wind",
-      "hook_variant": "A",
-      "copyright_safety": "licensed_bgm",
-      "campaign_cpm_usd": "1.25",
-      "output_file": "clips/GTA6-005.mp4",
-      "created_at": "2026-11-27",
-      "youtube_shorts_status": "Posted",
-      "youtube_shorts_views": "48000",
-      "youtube_shorts_url": "https://youtube.com/shorts/demo005",
-      "tiktok_status": "Posted",
-      "tiktok_views": "71000",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo005",
-      "instagram_reels_status": "Posted",
-      "instagram_reels_views": "62000",
-      "instagram_reels_url": "https://instagram.com/reel/demo005",
-      "x_twitter_status": "Not Posted",
-      "x_twitter_views": "0",
-      "x_twitter_url": "",
-      "kick_snap_status": "Not Posted",
-      "kick_snap_views": "0",
-      "kick_snap_url": "",
-      "notes": "Fast 16s loop format worked well across IG Reels",
-      "total_views": 181000,
-      "views_delta_recent": 9000,
-      "is_breakout": false,
-      "est_payout_usd": 226.25,
-      "top_platform": "tiktok",
-      "top_views": 71000,
-      "pending_platforms": [
-        "x_twitter",
-        "kick_snap"
-      ],
-      "repost_priority": true,
-      "account_posts_count": 0,
-      "accounts": [],
-      "languages": []
-    },
-    {
-      "clip_id": "GTA6-006",
-      "title": "Alligator Gas Station Easter Egg Check",
-      "source_vod": "streamer_react_vod_1.mp4",
-      "start_sec": "1520",
-      "end_sec": "1548",
-      "duration_sec": "28",
-      "layout_preset": "split_cam",
-      "facecam_corner": "top_left",
-      "hook_text": "Florida Simulator Confirmed",
-      "hook_variant": "B",
-      "copyright_safety": "raw_risk",
-      "campaign_cpm_usd": "1.00",
-      "output_file": "clips/GTA6-006.mp4",
-      "created_at": "2026-11-27",
-      "youtube_shorts_status": "Draft",
+      "output_file": "",
+      "created_at": "2026-11-28",
+      "youtube_shorts_status": "Not Posted",
       "youtube_shorts_views": "0",
       "youtube_shorts_url": "",
       "tiktok_status": "Posted",
-      "tiktok_views": "18500",
-      "tiktok_url": "https://tiktok.com/@cliphub/demo006",
+      "tiktok_views": "45000",
+      "tiktok_url": "https://tiktok.com/@viceen/video/12345",
       "instagram_reels_status": "Not Posted",
       "instagram_reels_views": "0",
       "instagram_reels_url": "",
@@ -762,23 +237,27 @@
       "kick_snap_status": "Not Posted",
       "kick_snap_views": "0",
       "kick_snap_url": "",
-      "notes": "WARNING: Background song flagged raw_risk -> strip radio before YT Shorts upload",
-      "total_views": 18500,
-      "views_delta_recent": 2500,
-      "is_breakout": false,
-      "est_payout_usd": 18.5,
+      "notes": "",
+      "total_views": 45000,
+      "views_delta_recent": 35000,
+      "is_breakout": true,
+      "est_payout_usd": 67.5,
       "top_platform": "tiktok",
-      "top_views": 18500,
+      "top_views": 45000,
       "pending_platforms": [
         "youtube_shorts",
         "instagram_reels",
         "x_twitter",
         "kick_snap"
       ],
-      "repost_priority": false,
-      "account_posts_count": 0,
-      "accounts": [],
-      "languages": []
+      "repost_priority": true,
+      "account_posts_count": 1,
+      "accounts": [
+        "@ViceEN"
+      ],
+      "languages": [
+        "EN"
+      ]
     }
   ]
 }

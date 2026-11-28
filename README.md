@@ -9,16 +9,12 @@ An open-source **batch FFmpeg 9:16 gaming clipper + Cross-Platform Master Sheet 
 ## Live Master Sheet Snapshot
 
 <!-- MASTER_SHEET:START -->
-_Last synced: `2026-11-28T11:29:46Z` — **6 clips** | **2,562,500 total views** | **4 breakout alerts** | **$4,083.95 est. payout** | **5 repost alerts**_
+_Last synced: `2026-11-28T11:31:02Z` — **2 clips** | **180,000 total views** | **0 breakout alerts** | **$360.00 est. payout** | **1 repost alerts**_
 
 | Clip ID | Title | Layout | Safety | YT Shorts | TikTok | IG Reels | X | Total Views | 24h Velocity |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
-| `GTA6-001` | Leonida Bridge Muddin Detail Breakdown | `blur_pillarbox` | `voice_plus_sfx` | 312,000 | 540,000 | 148,000 | 64,000 | **1,064,000** | +154,000 HOT |
-| `GTA6-002` | Streamer Jumps Out of Chair at Night Club Scene | `split_cam` | `radio_stripped` | 89,000 | 420,000 | 0 | 0 | **509,000** | +214,000 HOT |
-| `GTA6-003` | Vice Beach Hair Physics 60fps Zoom | `cinematic_zoom` | `voice_plus_sfx` | 275,000 | 190,000 | 0 | 41,000 | **506,000** | +94,000 HOT |
-| `GTA6-004` | FiveM Vice City Helicopter Pursuit Clutch | `split_cam` | `game_sfx_only` | 0 | 265,000 | 0 | 0 | **284,000** | +89,000 HOT |
-| `GTA6-005` | Lucia Store Drift Chase Slow-Mo Cut | `action_focus` | `licensed_bgm` | 48,000 | 71,000 | 62,000 | 0 | **181,000** | +9,000 |
-| `GTA6-006` | Alligator Gas Station Easter Egg Check | `split_cam` | `raw_risk` | 0 | 18,500 | 0 | 0 | **18,500** | +2,500 |
+| `GTA6-101` | Vice City Stunt | `split_cam` | `game_sfx_only` | 0 | 180,000 | 0 | 0 | **180,000** | +0 |
+| `GTA6-102` | Different VOD Cut | `split_cam` | `raw_risk` | 0 | 0 | 0 | 0 | **0** | +0 |
 <!-- MASTER_SHEET:END -->
 
 ---
