@@ -1,0 +1,5 @@
+# Core GTA6-Clip-Factory uses Python 3.10+ standard library + system FFmpeg only (0 pip dependencies).
+# Install these optional packages only if you want section URL downloads, live metrics sync, or local Whisper SRT generation:
+
+yt-dlp>=2025.1.1
+faster-whisper>=1.1.0

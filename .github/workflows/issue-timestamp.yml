@@ -1,0 +1,40 @@
+name: Ingest Community Timestamp Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest-timestamp:
+    if: contains(github.event.issue.labels.*.name, 'timestamp-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse Issue and Update Timestamp Bank
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python issue_timestamp_ingest.py --body "$ISSUE_BODY"
+
+      - name: Commit Updated Bank & Close Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/timestamps_bank.json data/master_tracker.json README.md
+          git diff --cached --quiet || (git commit -m "chore: add community GTA 6 timestamp from #$ISSUE_NUMBER" && git push)
+          gh issue comment "$ISSUE_NUMBER" --body "Added to Community Timestamp Bank (`data/timestamps_bank.json`) and live Command Center!"
+          gh issue close "$ISSUE_NUMBER"

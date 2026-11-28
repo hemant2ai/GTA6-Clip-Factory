@@ -1,0 +1,68 @@
+[
+  {
+    "id": "TS-001",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Leonida Bridge Muddin Truck vs Gator",
+    "start_sec": 18,
+    "end_sec": 46,
+    "recommended_layout": "blur_pillarbox",
+    "hook_text": "Rockstar hid 4 physics details here",
+    "tags": ["physics", "trailer1", "leonida"],
+    "suggested_hashtags": "#gta6 #gtavi #rockstargames #leonida #gamingdetails"
+  },
+  {
+    "id": "TS-002",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Vice Beach Hair & Ocean Water Crowd Density",
+    "start_sec": 28,
+    "end_sec": 54,
+    "recommended_layout": "cinematic_zoom",
+    "hook_text": "2013 vs 2026 NPC Hair Physics Check",
+    "tags": ["graphics", "comparison", "beach"],
+    "suggested_hashtags": "#gta6 #gta5 #gamingcomparison #ps5 #xbox"
+  },
+  {
+    "id": "TS-003",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Rooftop Pool & Miami Skyline Reflections",
+    "start_sec": 40,
+    "end_sec": 64,
+    "recommended_layout": "blur_pillarbox",
+    "hook_text": "Ray tracing in real-time engine footage",
+    "tags": ["raytracing", "vicecity", "skyline"],
+    "suggested_hashtags": "#gta6 #vicecity #raytracing #nextgen"
+  },
+  {
+    "id": "TS-004",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Thrillbilly Mud Club Off-Road Suspension Test",
+    "start_sec": 52,
+    "end_sec": 74,
+    "recommended_layout": "action_focus",
+    "hook_text": "Watch the mud fly off the lifted tires",
+    "tags": ["vehicles", "mudclub", "physics"],
+    "suggested_hashtags": "#gta6 #cars #mudding #rockstar"
+  },
+  {
+    "id": "TS-005",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Lucia Convenience Store Drift Getaway",
+    "start_sec": 72,
+    "end_sec": 90,
+    "recommended_layout": "action_focus",
+    "hook_text": "Tire smoke reacts to real-time wind",
+    "tags": ["lucia", "chase", "getaway"],
+    "suggested_hashtags": "#gta6 #lucia #gtavi #gamingclips"
+  },
+  {
+    "id": "TS-006",
+    "source_name": "GTA 6 Trailer 1 (Official 4K)",
+    "title": "Highway Bodycam & Police Helicopter Chase",
+    "start_sec": 58,
+    "end_sec": 78,
+    "recommended_layout": "split_cam",
+    "hook_text": "Wait until you pause at 0:06",
+    "tags": ["police", "bodycam", "easteregg"],
+    "suggested_hashtags": "#gta6 #easteregg #gamingnews #shorts"
+  }
+]

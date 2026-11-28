@@ -1,11 +1,16 @@
-name: Sync GTA 6 Master Sheet
+name: Sync GTA 6 Master Sheet & Live Metrics
 
 on:
+  schedule:
+    - cron: '0 */6 * * *'
   push:
     branches: [main]
     paths:
       - 'data/master_clips.csv'
+      - 'data/posting_log.csv'
+      - 'data/timestamps_bank.json'
       - 'master_sheet.py'
+      - 'metrics_sync.py'
   workflow_dispatch:
 
 permissions:
@@ -23,14 +28,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run Master Sheet sync and tests
+      - name: Optionally install yt-dlp for live metrics
+        run: pip install --quiet yt-dlp || true
+
+      - name: Sync Live Metrics, Snapshots, and Run Tests
         run: |
-          python master_sheet.py sync
+          python metrics_sync.py
+          python master_sheet.py sync --snapshot
           python -m unittest discover -s tests -v
 
-      - name: Commit updated tracker JSON and README
+      - name: Commit Updated Analytics and History
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/master_tracker.json README.md
-          git diff --cached --quiet || (git commit -m "chore: sync GTA 6 master sheet metrics" && git push)
+          git add data/master_clips.csv data/posting_log.csv data/history.csv data/master_tracker.json README.md
+          git diff --cached --quiet || (git commit -m "chore: sync GTA 6 metrics, velocity snapshots, and master sheet" && git push)

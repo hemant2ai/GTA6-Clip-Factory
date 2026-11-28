@@ -1,79 +1,65 @@
 # GTA 6 Clip Factory & Cross-Platform Master Sheet
 
-An open-source **FFmpeg 9:16 gaming clipper + Cross-Platform Master Sheet** built specifically for **GTA 6**, FiveM/RP highlights, and streamer reaction VODs—solving the 6 major market gaps where podcast-first AI tools (OpusClip, Klap, CapCut) fall short.
+![GTA 6 Clip Factory Gaming Layouts & Safe-Zone Blueprint](assets/layouts_comparison.svg)
+
+An open-source **batch FFmpeg 9:16 gaming clipper + Cross-Platform Master Sheet & Agency Ledger** built specifically for **GTA 6**, FiveM/RP highlights, and streamer reaction VODs—solving the 6 major workflow gaps where podcast-first AI tools (OpusClip, Klap, CapCut) fall short.
 
 ---
 
 ## Live Master Sheet Snapshot
 
 <!-- MASTER_SHEET:START -->
-_Last synced: `2026-11-28T11:18:50Z` — **2 clips** | **180,000 total views** | **$360.00 est. payout** | **1 repost alerts**_
+_Last synced: `2026-11-28T11:29:46Z` — **6 clips** | **2,562,500 total views** | **4 breakout alerts** | **$4,083.95 est. payout** | **5 repost alerts**_
 
-| Clip ID | Title | Layout | Safety | YT Shorts | TikTok | IG Reels | X | Total Views |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| `GTA6-101` | Vice City Stunt | `split_cam` | `game_sfx_only` | 0 | 180,000 | 0 | 0 | **180,000** |
-| `GTA6-102` | Different VOD Cut | `split_cam` | `raw_risk` | 0 | 0 | 0 | 0 | **0** |
+| Clip ID | Title | Layout | Safety | YT Shorts | TikTok | IG Reels | X | Total Views | 24h Velocity |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| `GTA6-001` | Leonida Bridge Muddin Detail Breakdown | `blur_pillarbox` | `voice_plus_sfx` | 312,000 | 540,000 | 148,000 | 64,000 | **1,064,000** | +154,000 HOT |
+| `GTA6-002` | Streamer Jumps Out of Chair at Night Club Scene | `split_cam` | `radio_stripped` | 89,000 | 420,000 | 0 | 0 | **509,000** | +214,000 HOT |
+| `GTA6-003` | Vice Beach Hair Physics 60fps Zoom | `cinematic_zoom` | `voice_plus_sfx` | 275,000 | 190,000 | 0 | 41,000 | **506,000** | +94,000 HOT |
+| `GTA6-004` | FiveM Vice City Helicopter Pursuit Clutch | `split_cam` | `game_sfx_only` | 0 | 265,000 | 0 | 0 | **284,000** | +89,000 HOT |
+| `GTA6-005` | Lucia Store Drift Chase Slow-Mo Cut | `action_focus` | `licensed_bgm` | 48,000 | 71,000 | 62,000 | 0 | **181,000** | +9,000 |
+| `GTA6-006` | Alligator Gas Station Easter Egg Check | `split_cam` | `raw_risk` | 0 | 18,500 | 0 | 0 | **18,500** | +2,500 |
 <!-- MASTER_SHEET:END -->
 
 ---
 
-## Why Existing Clippers Miss on GTA 6 (What We Built Instead)
+## Complete Feature Suite (Core = Zero Pip Dependencies)
 
-Read the full breakdown in [deep_analysis.md](deep_analysis.md):
+### 1. Clip Cutting & Viral Formatting (`gta_clipper.py`)
+- **`batch` Factory Mode:** Auto-scans VODs for non-verbal audio spikes + visual scene cuts, skips already-clipped timestamps in `data/master_clips.csv`, exports 1080x1920 clips + JPG thumbnails, and auto-registers every clip.
+- **`ingest` Slice Downloader:** Uses optional `yt-dlp --download-sections` so you only download the exact `[start, end]` timestamps instead of 25 GB 4-hour VODs.
+- **Gaming-Native 9:16 Presets:** `split_cam` (35% facecam corner + 65% clean game), `blur_pillarbox` (preserves 100% of minimap/HUD/subtitles), `action_focus`, and `cinematic_zoom`.
+- **Cold-Open `--climax-first` & `--ab-hooks`:** Generates both Hook A (standard) and Hook B (1.8s climax teaser prepended at `00:00`) for split-testing.
+- **Copyright Audio Safety & Originality Layer:** `--strip-audio` (eliminates GTA radio Content-ID risk), `--bgm` mixing + `loudnorm`, `--logo` watermark overlay, and `--srt` pop-caption burn-in (`transcribe` helper via optional `faster-whisper`).
 
-1. **Audio-Spike + Scene-Cut Peak Finder (`gta_clipper.py detect-peaks`):** Finds silent car chases, crashes, and physics chaos—unlike transcript-only AI tools that skip silent gameplay.
-2. **Gaming-Native 9:16 Presets (`split_cam`, `blur_pillarbox`, `action_focus`, `cinematic_zoom`):** Protects the GTA minimap, subtitles, wanted stars, and streamer facecam corners (`top_left`, `top_right`, `bottom_left`, `bottom_right`).
-3. **Live Platform Safe-Zone Blueprint (`index.html`):** Visualizes TikTok, YouTube Shorts, and Instagram Reels dead-zones before exporting so UI buttons never hide captions.
-4. **Anti-Reused-Content & GTA Radio Content-ID Guard:** Applies loudness normalization (`loudnorm`), optional `--strip-audio` (`radio_stripped`), hook banner bar, and mandatory `copyright_safety` tracking.
-5. **Timestamp Collision Detector (`master_sheet.py`):** Prevents cutting/uploading overlapping timestamps from the same VOD across multiple accounts.
-6. **Cross-Platform Master Sheet + Repost Opportunity Radar:** Tracks **YouTube Shorts, TikTok, Instagram Reels, X, Kick/Snap** side-by-side, calculates campaign CPM earnings, and automatically alerts you when a viral TikTok hasn't been posted to Reels or Shorts yet.
+### 2. Cross-Platform Master Sheet, Multi-Account Ledger & Bounties (`master_sheet.py`, `metrics_sync.py`)
+- **Timestamp Overlap + Per-Account Duplicate Guard:** Blocks overlapping cuts on the same VOD in `data/master_clips.csv` and blocks double-posting the same clip to the same account in `data/posting_log.csv`.
+- **Live Metrics Sync + 24h Breakout Velocity Radar:** Refresh live stats via `metrics_sync.py` (uses optional `yt-dlp`) and record daily snapshots in `data/history.csv` to spot breakout velocity spikes early.
+- **Repost Opportunity Queue:** Surfaces viral hits on TikTok/Shorts that are still `Not Posted` on Reels/X/Kick.
+- **Bounty Campaign Proof Exporter:** Validates qualifying clips (duration >= 15s, views threshold, excludes `raw_risk`) and exports Markdown/CSV payout invoices (`bounty-report`).
+
+### 3. Community Timestamp Bank & GitHub Issue-Ops (`data/timestamps_bank.json`)
+- Browse verified GTA 6 timestamps inside the Command Center (**GTA 6 Timestamp Bank** tab) and load them into the FFmpeg Studio in 1 click.
+- Contributors can submit new golden moments via [GitHub Issues](../../issues/new?template=submit_timestamp.yml), which auto-commits to `data/timestamps_bank.json` via GitHub Actions.
 
 ---
 
 ## Quick Start
 
-### 1. Find Top Non-Verbal Action Peaks in a VOD
+### Zero-Code Local Studio (Windows)
+Double-click `start_studio.bat` (or run `python -m http.server 8000` and open `http://127.0.0.1:8000`).
+
+### CLI Workflow
 ```bash
-python gta_clipper.py detect-peaks --input raw_vod.mp4 --top-n 5 --clip-len 28
+# 1. Download ONLY seconds 840..880 from a VOD (requires optional yt-dlp)
+python gta_clipper.py ingest --url "https://youtube.com/watch?v=..." --start 840 --end 880 --output raw_vods/slice.mp4
+
+# 2. Batch-cut top 8 non-verbal highlights + thumbnails + A/B climax hooks + register
+python gta_clipper.py batch --input raw_vods/slice.mp4 --output-dir clips --top-n 8 --layout split_cam --strip-audio --ab-hooks --auto-register
+
+# 3. Log a multi-account post & export a verified bounty payout report
+python master_sheet.py log-post --clip-id GTA6-002 --platform tiktok --account "@VicePhysicsES" --language ES --views 145000 --url "https://tiktok.com/..."
+python master_sheet.py bounty-report --min-views 5000
 ```
 
-### 2. Cut a Vertical 1080x1920 Clip & Log to Master Sheet
-```bash
-python gta_clipper.py cut \
-  --input raw_vod.mp4 \
-  --output clips/gta6_bridge.mp4 \
-  --start 18 --end 46 \
-  --layout split_cam \
-  --facecam-corner top_left \
-  --hook-text "ROCKSTAR HID THIS DETAIL" \
-  --strip-audio \
-  --register \
-  --title "Leonida Bridge Detail"
-```
-*(Add `--dry-run` to preview the exact FFmpeg command without encoding.)*
-
-### 3. Update Platform Metrics & Spot Repost Winners
-```bash
-python master_sheet.py update-metrics --clip-id GTA6-002 --platform instagram_reels --status Posted --views 95000 --url "https://instagram.com/reel/..."
-python master_sheet.py reposts
-```
-
-### 4. Open the Interactive Command Center
-Serve locally (or publish via GitHub Pages):
-```bash
-python -m http.server 8000
-# Open http://localhost:8000
-```
-
----
-
-## AI Agent Integration (Antigravity & Claude Code)
-Copy `skills/gta6-viral-clipper/SKILL.md` into your agent skills folder (`~/.gemini/antigravity/skills/` or `~/.claude/skills/`) to let your AI agent detect action peaks, cut FFmpeg clips, and update the Master Sheet automatically.
-
----
-
-## Run Tests
-```bash
-python master_sheet.py sync
-python -m unittest discover -s tests -v
-```
+Read the full market gap analysis in [deep_analysis.md](deep_analysis.md). See [requirements-optional.txt](requirements-optional.txt) for optional `yt-dlp` / `faster-whisper` add-ons. MIT Licensed ([LICENSE](LICENSE)).

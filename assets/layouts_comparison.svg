@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#170f2e"/>
+    </linearGradient>
+    <linearGradient id="cam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="game" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" rx="18" fill="url(#bg)"/>
+  <text x="36" y="38" fill="#ffffff" font-family="Segoe UI, Arial" font-size="20" font-weight="800">GTA 6 Clip Factory — Gaming-Native 9:16 Layouts &amp; Safe-Zones</text>
+  <text x="36" y="60" fill="#94a3b8" font-family="Segoe UI, Arial" font-size="13">Preserves streamer webcams, GTA minimap/wanted HUD, and keeps subtitles out of TikTok/Shorts/Reels UI dead-zones</text>
+
+  <!-- Card 1: split_cam -->
+  <g transform="translate(36,82)">
+    <rect width="175" height="252" rx="16" fill="#0b1120" stroke="#00e5ff" stroke-width="2"/>
+    <rect x="6" y="6" width="163" height="82" rx="10" fill="url(#cam)"/>
+    <text x="87" y="44" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial" font-size="12" font-weight="700">FACECAM (35%)</text>
+    <text x="87" y="60" text-anchor="middle" fill="#fbcfe8" font-family="Segoe UI, Arial" font-size="10">Auto Corner Crop</text>
+    <rect x="6" y="92" width="163" height="130" rx="8" fill="url(#game)"/>
+    <text x="87" y="152" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial" font-size="12" font-weight="700">GAMEPLAY (65%)</text>
+    <rect x="14" y="196" width="54" height="18" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="41" y="208" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial" font-size="8">HUD SAFE</text>
+    <text x="87" y="242" text-anchor="middle" fill="#67e8f9" font-family="Consolas, monospace" font-size="12" font-weight="700">split_cam</text>
+  </g>
+
+  <!-- Card 2: blur_pillarbox -->
+  <g transform="translate(245,82)">
+    <rect width="175" height="252" rx="16" fill="#161028" stroke="#a855f7" stroke-width="2"/>
+    <text x="87" y="40" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="10">MOTION BLUR BG</text>
+    <rect x="14" y="24" width="147" height="26" rx="5" fill="#000" stroke="#fbbf24"/>
+    <text x="87" y="41" text-anchor="middle" fill="#fef08a" font-family="Segoe UI, Arial" font-size="9" font-weight="700">2s HOOK PILL</text>
+    <rect x="8" y="80" width="159" height="90" rx="6" fill="url(#game)" stroke="#00e5ff" stroke-width="1.5"/>
+    <text x="87" y="122" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial" font-size="11" font-weight="700">FULL 16:9 SHARP</text>
+    <text x="87" y="138" text-anchor="middle" fill="#99f6e4" font-family="Segoe UI, Arial" font-size="9">100% Minimap &amp; Subs</text>
+    <text x="87" y="242" text-anchor="middle" fill="#e9d5ff" font-family="Consolas, monospace" font-size="12" font-weight="700">blur_pillarbox</text>
+  </g>
+
+  <!-- Card 3: action_focus / cinematic_zoom -->
+  <g transform="translate(454,82)">
+    <rect width="175" height="252" rx="16" fill="url(#game)" stroke="#22c55e" stroke-width="2"/>
+    <rect x="14" y="20" width="147" height="26" rx="5" fill="#000" stroke="#fbbf24"/>
+    <text x="87" y="37" text-anchor="middle" fill="#fef08a" font-family="Segoe UI, Arial" font-size="9" font-weight="700">CLIMAX-FIRST HOOK</text>
+    <text x="87" y="120" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial" font-size="12" font-weight="700">9:16 FULL ZOOM</text>
+    <text x="87" y="138" text-anchor="middle" fill="#bbf7d0" font-family="Segoe UI, Arial" font-size="10">Chases • Stunts • BGM</text>
+    <rect x="18" y="176" width="139" height="20" rx="4" fill="#1e293b" stroke="#fff"/>
+    <text x="87" y="190" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial" font-size="9" font-weight="700">SRT CAPTIONS SAFE</text>
+    <text x="87" y="242" text-anchor="middle" fill="#86efac" font-family="Consolas, monospace" font-size="11" font-weight="700">action / cinematic</text>
+  </g>
+
+  <!-- Card 4: Safe-Zone Deadzones -->
+  <g transform="translate(663,82)">
+    <rect width="260" height="252" rx="16" fill="#0b1120" stroke="#ef4444" stroke-width="2"/>
+    <text x="130" y="28" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="12" font-weight="700">PLATFORM UI SAFE-ZONE GUARD</text>
+    <rect x="44" y="42" width="172" height="196" rx="12" fill="#111827" stroke="#475569"/>
+    <rect x="52" y="54" width="112" height="114" rx="6" fill="#064e3b" opacity="0.55" stroke="#22c55e" stroke-dasharray="4 3"/>
+    <text x="108" y="114" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial" font-size="10" font-weight="700">GREEN SAFE ZONE</text>
+    <rect x="172" y="76" width="36" height="92" rx="4" fill="#7f1d1d" opacity="0.7" stroke="#ef4444"/>
+    <text x="190" y="124" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Arial" font-size="8" transform="rotate(-90 190 124)">LIKE/SHARE UI</text>
+    <rect x="52" y="174" width="156" height="56" rx="4" fill="#7f1d1d" opacity="0.7" stroke="#ef4444"/>
+    <text x="130" y="205" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Arial" font-size="9" font-weight="700">CAPTION / SOUND DEAD ZONE</text>
+  </g>
+</svg>

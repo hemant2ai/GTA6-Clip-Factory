@@ -1,0 +1,58 @@
+name: Submit Viral GTA 6 Timestamp
+description: Share a verified GTA 6 trailer, showcase, or gameplay timestamp to add to the Community Timestamp Bank.
+title: "[Timestamp]: "
+labels: ["timestamp-submission"]
+body:
+  - type: input
+    id: source_name
+    attributes:
+      label: Source Video Name
+      placeholder: "GTA 6 Trailer 1 (Official 4K)"
+    validations:
+      required: true
+  - type: input
+    id: clip_title
+    attributes:
+      label: Moment Title
+      placeholder: "Vice Beach Gator Entering Convenience Store"
+    validations:
+      required: true
+  - type: input
+    id: start_sec
+    attributes:
+      label: Start Second (integer or decimal)
+      placeholder: "58"
+    validations:
+      required: true
+  - type: input
+    id: end_sec
+    attributes:
+      label: End Second (integer or decimal)
+      placeholder: "78"
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Recommended 9:16 Layout Preset
+      options:
+        - blur_pillarbox
+        - split_cam
+        - action_focus
+        - cinematic_zoom
+    validations:
+      required: true
+  - type: input
+    id: hook_text
+    attributes:
+      label: Suggested Viral Hook Text
+      placeholder: "Watch closely at 0:04"
+    validations:
+      required: true
+  - type: input
+    id: hashtags
+    attributes:
+      label: Suggested Hashtags
+      placeholder: "#gta6 #gtavi #rockstargames #leonida"
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+post_id,clip_id,platform,account_handle,language,status,views,likes,comments,url,posted_at,last_synced_at
+POST-001,GTA6-001,youtube_shorts,@VicePhysicsEN,EN,Viral Winner,312000,19400,640,https://youtube.com/shorts/demo001,2026-11-26,2026-11-28T11:00:00Z
+POST-002,GTA6-001,tiktok,@vice.physics,EN,Viral Winner,540000,48200,1820,https://tiktok.com/@cliphub/demo001,2026-11-26,2026-11-28T11:00:00Z
+POST-003,GTA6-001,instagram_reels,@vicephysics.ig,EN,Posted,148000,9100,210,https://instagram.com/reel/demo001,2026-11-26,2026-11-28T11:00:00Z
+POST-004,GTA6-002,tiktok,@clipbounty.live,EN,Viral Winner,420000,39000,1150,https://tiktok.com/@cliphub/demo002,2026-11-26,2026-11-28T11:00:00Z
+POST-005,GTA6-002,youtube_shorts,@ClipBountyYT,EN,Posted,89000,4800,130,https://youtube.com/shorts/demo002,2026-11-26,2026-11-28T11:00:00Z
+POST-006,GTA6-003,youtube_shorts,@VicePhysicsEN,EN,Viral Winner,275000,15200,510,https://youtube.com/shorts/demo003,2026-11-26,2026-11-28T11:00:00Z
+POST-007,GTA6-004,tiktok,@rp.clutches,EN,Viral Winner,265000,22400,740,https://tiktok.com/@cliphub/demo004,2026-11-27,2026-11-28T11:00:00Z
