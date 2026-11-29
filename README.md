@@ -59,3 +59,10 @@ python master_sheet.py bounty-report --min-views 5000
 ```
 
 Read the full market gap analysis in [deep_analysis.md](deep_analysis.md). See [requirements-optional.txt](requirements-optional.txt) for optional `yt-dlp` / `faster-whisper` add-ons. MIT Licensed ([LICENSE](LICENSE)).
+---
+
+## Mandatory Disclaimers & Open-Source Limitations
+
+- **Automated Workflow & Public Signal Estimates:** Templates, analytics trackers, and scheduling workflows in this repository process public inputs or sample data and are provided **"as-is"** without guarantees of platform reach, revenue, or growth outcomes.
+- **Platform Rules & Intellectual Property:** Users are solely responsible for complying with third-party platform Terms of Service, copyright/fair-use rules, API quotas, and content disclosure requirements.
+- **No Endorsement:** All third-party brand names, software, platform UIs, and media trademarks belong to their respective owners; verify facts and permissions independently before publishing.
